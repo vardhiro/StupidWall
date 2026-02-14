@@ -29,58 +29,67 @@ int main (){
     // now for the printing part,
 
     string s1 = "#", s2 = " ";
-    if (state > 0){
-        for (i = 1; i <= h+x; i++) {
-        for (j = 1; j <= w; j++) {
-            if (i <= x){
-                if (j< w-(1+(i-1)*w/x)){
-                    cout << s2;
-                }else{
-                    cout << s1;
-                }
-            }else if (i > h /*+x-x which is 0*/ ){
-                if (j < w-(1+((h+x-i+1)-1)*w/x)){
-                    cout << s2;
-                }else{
-                    cout << s1;
-                }
-            }else{
-                cout << s1;
+    // making ts customizable for future, also easier to read
+    if (x >= h){
+        for (i = 0; i <= h; i++){
+            for (j = 0; j <= w; j++){
+                cout << s2;
             }
+            cout << endl;
         }
+    }else if (state > 0){
+        for (i = 1; i <= h+x; i++) {
+            for (j = 1; j <= w; j++) {
+                if (i <= x){
+                    if (j< w-(1+(i-1)*w/x)){
+                        cout << s2;
+                    }else{
+                        cout << s1;
+                    }
+                }else if (i > h /*+x-x which is 0*/ ){
+                    if (j < w-(1+((h+x-i+1)-1)*w/x)){
+                        cout << s2;
+                    }else{
+                        cout << s1;
+                    }
+                }else{
+                    cout << s1;
+                }
+            }
         cout << endl;
     }
     } else if (state < 0){
         for (i = 1; i <= h+x; i++) {
-        for (j = 1; j <= w; j++) {
-            if (i <= x){
-                if (j > (1+(i-1)*w/x)){
-                    cout << s2;
+            for (j = 1; j <= w; j++) {
+                if (i <= x){
+                    if (j > (1+(i-1)*w/x)){
+                        cout << s2;
+                    }else{
+                        cout << s1;
+                    }
+                }else if (i > h /*+x-x which is 0*/ ){
+                    if (j > (1+((h+x-i+1)-1)*w/x)){
+                        cout << s2;
+                    }else{
+                        cout << s1;
+                    }
                 }else{
                     cout << s1;
                 }
-            }else if (i > h /*+x-x which is 0*/ ){
-                if (j > (1+((h+x-i+1)-1)*w/x)){
-                    cout << s2;
-                }else{
-                    cout << s1;
-                }
-            }else{
-                cout << s1;
             }
-        }
         cout << endl;
     }        
     }else{
         for (i = 0; i <= h; i++){
-        for (j = 0; j <= w; j++){
-            cout << "#";
+            for (j = 0; j <= w; j++){
+                cout << s1;
+            }
+            cout << endl;
         }
-        cout << endl;
-    }
     }
 
     }
     
     return 0;
 }
+
